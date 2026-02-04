@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Elite Gadget Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div>📞 +234 800 123 4567 | ✉️ support@elitegadget.com</div>
+            <div>
+                <a href="tracking.html">Track Order</a>
+                <a href="account.html">My Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">Elite<span>Gadget</span></a>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for products...">
+                        <button>Search</button>
+                    </div>
+                    
+                    <div class="header-icons">
+                        <a href="wishlist.html" class="icon-btn">
+                            🤍
+                            <span class="badge wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="icon-btn">
+                            🛒
+                            <span class="badge cart-count">0</span>
+                        </a>
+                        <a href="account.html" class="icon-btn">👤</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="compare.html">Compare</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                    </ul>
+                    <button class="mobile-toggle">☰</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Content -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto 60px;">
+                <h1 style="margin-bottom: 20px;">Get In Touch</h1>
+                <p style="font-size: 1.2rem; color: var(--text-gray);">
+                    Have a question or need help? We're here to assist you!
+                </p>
+            </div>
+            
+            <div class="checkout-layout">
+                <!-- Contact Form -->
+                <div class="checkout-form">
+                    <h2 style="margin-bottom: 30px;">Send Us a Message</h2>
+                    
+                    <form id="contact-form" onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="order">Order Status</option>
+                                <option value="product">Product Information</option>
+                                <option value="return">Returns & Refunds</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" rows="6" required placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <div class="cart-summary" style="margin-bottom: 30px;">
+                        <h2 style="margin-bottom: 30px;">Contact Information</h2>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--light-blue); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    📞
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">Phone</div>
+                                    <div style="color: var(--text-gray);">+234 800 123 4567</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--light-blue); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    ✉️
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">Email</div>
+                                    <div style="color: var(--text-gray);">support@elitegadget.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--light-blue); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    📍
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">Address</div>
+                                    <div style="color: var(--text-gray);">123 Tech Hub Plaza, Victoria Island, Lagos, Nigeria</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--light-blue); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    🕐
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">Support Hours</div>
+                                    <div style="color: var(--text-gray);">Mon - Sat: 8:00 AM - 8:00 PM</div>
+                                    <div style="color: var(--text-gray);">Sunday: 10:00 AM - 6:00 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3 style="margin-bottom: 20px;">Follow Us</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 20px;">
+                            Stay connected for the latest updates, deals, and tech news
+                        </p>
+                        <div class="social-links">
+                            <a href="#" style="font-size: 1.5rem;">📘</a>
+                            <a href="#" style="font-size: 1.5rem;">📷</a>
+                            <a href="#" style="font-size: 1.5rem;">🐦</a>
+                            <a href="#" style="font-size: 1.5rem;">💼</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Placeholder -->
+            <div style="margin-top: 50px; background-color: var(--bg-light); height: 400px; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.7293838827537!2d3.4207136!3d6.4280556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjUnNDEuMCJOIDPCsDI1JzE0LjYiRQ!5e0!3m2!1sen!2sng!4v1234567890"
+                    width="100%" 
+                    height="400" 
+                    style="border:0; border-radius: 10px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            
+            <!-- FAQ Quick Links -->
+            <div style="background-color: var(--white); padding: 50px; border-radius: 10px; box-shadow: var(--shadow); margin-top: 50px;">
+                <h2 style="text-align: center; margin-bottom: 40px;">Frequently Asked Questions</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div>
+                        <h4 style="color: var(--primary-blue); margin-bottom: 10px;">How do I track my order?</h4>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            You can track your order using the Order ID sent to your email. Visit our <a href="tracking.html" style="color: var(--primary-blue);">tracking page</a> to get real-time updates.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--primary-blue); margin-bottom: 10px;">What is your return policy?</h4>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            We offer a 30-day hassle-free return policy. Products must be in original condition with all accessories and packaging.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--primary-blue); margin-bottom: 10px;">Do you offer warranty?</h4>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            All our products come with manufacturer warranty. The warranty period varies by product and is specified on each product page.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--primary-blue); margin-bottom: 10px;">What payment methods do you accept?</h4>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            We accept Pay on Delivery, and we're working on adding card payments, bank transfers, and other payment options soon.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite<span style="color: var(--primary-orange);">Gadget</span></h3>
+                    <p>Your trusted destination for premium gadgets and electronics.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="shop.html?category=Wearables">Wearables</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Elite Gadget Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, this would send the data to a server
+            console.log('Contact Form Submission:', { name, email, subject, message });
+            
+            showToast('Thank you for contacting us! We\'ll get back to you soon.', 'success');
+            
+            // Reset form
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

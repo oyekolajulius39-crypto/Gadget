@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Gadget Store - Premium Online Gadget Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div>📞 +234 800 123 4567 | ✉️ support@elitegadget.com</div>
+            <div>
+                <a href="tracking.html">Track Order</a>
+                <a href="account.html">My Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">Elite<span>Gadget</span></a>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for products...">
+                        <button>Search</button>
+                    </div>
+                    
+                    <div class="header-icons">
+                        <a href="wishlist.html" class="icon-btn">
+                            🤍
+                            <span class="badge wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="icon-btn">
+                            🛒
+                            <span class="badge cart-count">0</span>
+                        </a>
+                        <a href="account.html" class="icon-btn">👤</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <ul class="nav-links">
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="compare.html">Compare</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <button class="mobile-toggle">☰</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Discover Premium Gadgets at Amazing Prices</h1>
+                    <p>Shop the latest smartphones, laptops, and accessories from top brands with exclusive deals and fast delivery.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                        <a href="shop.html?deals=true" class="btn btn-outline">View Deals</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=500&h=500&fit=crop" alt="Premium Gadgets">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <p>Browse our wide range of product categories</p>
+            </div>
+            <div class="category-grid" id="categories">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals of the Day -->
+    <section class="section" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>⚡ Deals of the Day</h2>
+                <p>Limited time offers - Hurry up!</p>
+                <div class="countdown-timer" id="countdown">
+                    <div class="time-box">
+                        <div class="time-number" id="hours">00</div>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-number" id="minutes">00</div>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-number" id="seconds">00</div>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            <div class="product-grid" id="deals-products">
+                <!-- Deal products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Hand-picked products just for you</p>
+            </div>
+            <div class="product-grid" id="featured-products">
+                <!-- Featured products will be loaded here -->
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="shop.html" class="btn btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>🔥 Best Sellers</h2>
+                <p>Most popular products this month</p>
+            </div>
+            <div class="product-grid" id="bestsellers">
+                <!-- Bestsellers will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Real reviews from real customers</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">JD</div>
+                        <div>
+                            <h4>John Doe</h4>
+                            <div class="product-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Amazing service! My iPhone arrived the next day and was exactly as described. The packaging was perfect and customer support was very helpful."</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">SA</div>
+                        <div>
+                            <h4>Sarah Anderson</h4>
+                            <div class="product-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Best prices I've found online! Got my MacBook Pro at an incredible discount. Shipping was fast and the product quality is top-notch."</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">MJ</div>
+                        <div>
+                            <h4>Michael Johnson</h4>
+                            <div class="product-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Highly recommend! The website is easy to use, checkout was smooth, and I love the tracking feature. Will definitely shop here again!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Elite Gadget Store?</h2>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">🚚</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Free shipping on orders over ₦50,000</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔒</div>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure payment methods</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">↩️</div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day hassle-free returns</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💬</div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer service</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">✅</div>
+                    <h3>Authentic Products</h3>
+                    <p>100% genuine products guaranteed</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎁</div>
+                    <h3>Best Deals</h3>
+                    <p>Exclusive offers and discounts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get the latest updates on new products and upcoming sales</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite<span style="color: var(--primary-orange);">Gadget</span></h3>
+                    <p>Your trusted destination for premium gadgets and electronics. We bring you the latest technology at the best prices.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="shop.html?category=Wearables">Wearables</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Elite Gadget Store. All rights reserved. | Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Load homepage content
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategories();
+            loadDeals();
+            loadFeaturedProducts();
+            loadBestsellers();
+            startCountdown();
+        });
+
+        function loadCategories() {
+            const container = document.getElementById('categories');
+            categories.slice(1).forEach(cat => {
+                const card = document.createElement('a');
+                card.href = `shop.html?category=${encodeURIComponent(cat.name)}`;
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-icon">${cat.icon}</div>
+                    <div class="category-name">${cat.name}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function loadDeals() {
+            const container = document.getElementById('deals-products');
+            const dealProducts = products.filter(p => p.discountPercent >= 18).slice(0, 4);
+            container.innerHTML = dealProducts.map(product => renderProductCard(product)).join('');
+        }
+
+        function loadFeaturedProducts() {
+            const container = document.getElementById('featured-products');
+            const featured = products.filter(p => p.badge === 'Hot' || p.badge === 'New').slice(0, 8);
+            container.innerHTML = featured.map(product => renderProductCard(product)).join('');
+        }
+
+        function loadBestsellers() {
+            const container = document.getElementById('bestsellers');
+            const bestsellers = products.sort((a, b) => b.rating - a.rating).slice(0, 4);
+            container.innerHTML = bestsellers.map(product => renderProductCard(product)).join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Elite Gadget Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div>📞 +234 800 123 4567 | ✉️ support@elitegadget.com</div>
+            <div>
+                <a href="tracking.html">Track Order</a>
+                <a href="account.html">My Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">Elite<span>Gadget</span></a>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for products...">
+                        <button>Search</button>
+                    </div>
+                    
+                    <div class="header-icons">
+                        <a href="wishlist.html" class="icon-btn">
+                            🤍
+                            <span class="badge wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="icon-btn">
+                            🛒
+                            <span class="badge cart-count">0</span>
+                        </a>
+                        <a href="account.html" class="icon-btn">👤</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="compare.html">Compare</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <button class="mobile-toggle">☰</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Content -->
+    <section class="section">
+        <div class="container">
+            <h1>Checkout</h1>
+            
+            <div class="checkout-layout">
+                <div class="checkout-form">
+                    <form id="checkout-form" onsubmit="placeOrder(event)">
+                        <div class="form-section">
+                            <h3>Customer Information</h3>
+                            <div class="form-group">
+                                <label for="full-name">Full Name *</label>
+                                <input type="text" id="full-name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Delivery Address</h3>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <select id="state" required>
+                                        <option value="">Select State</option>
+                                        <option value="Lagos">Lagos</option>
+                                        <option value="Abuja">Abuja</option>
+                                        <option value="Rivers">Rivers</option>
+                                        <option value="Kano">Kano</option>
+                                        <option value="Oyo">Oyo</option>
+                                        <option value="Ogun">Ogun</option>
+                                        <option value="Kaduna">Kaduna</option>
+                                        <option value="Enugu">Enugu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="postal-code">Postal Code</label>
+                                <input type="text" id="postal-code">
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Payment Method</h3>
+                            <div class="form-group">
+                                <select id="payment-method" required>
+                                    <option value="">Select Payment Method</option>
+                                    <option value="pay-on-delivery">💵 Pay on Delivery</option>
+                                    <option value="card">💳 Card Payment (Coming Soon)</option>
+                                    <option value="bank-transfer">🏦 Bank Transfer (Coming Soon)</option>
+                                    <option value="ussd">📱 USSD (Coming Soon)</option>
+                                </select>
+                            </div>
+                            
+                            <div id="payment-info" style="background-color: var(--light-blue); padding: 15px; border-radius: 5px; margin-top: 15px; display: none;">
+                                <p style="margin: 0; font-size: 0.9rem;"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Additional Notes</h3>
+                            <div class="form-group">
+                                <label for="notes">Order Notes (Optional)</label>
+                                <textarea id="notes" rows="4" placeholder="Any special instructions for delivery..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="cart-summary" id="order-summary">
+                    <!-- Order summary will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite<span style="color: var(--primary-orange);">Gadget</span></h3>
+                    <p>Your trusted destination for premium gadgets and electronics.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="shop.html?category=Wearables">Wearables</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Elite Gadget Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+            
+            loadOrderSummary();
+            
+            // Pre-fill user data if logged in
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('full-name').value = user.name || '';
+                document.getElementById('email').value = user.email || '';
+            }
+            
+            // Payment method change listener
+            document.getElementById('payment-method').addEventListener('change', function() {
+                const infoDiv = document.getElementById('payment-info');
+                const method = this.value;
+                
+                if (method === 'pay-on-delivery') {
+                    infoDiv.style.display = 'block';
+                    infoDiv.querySelector('p').textContent = '✓ You will pay when your order is delivered to your address.';
+                } else if (method) {
+                    infoDiv.style.display = 'block';
+                    infoDiv.querySelector('p').textContent = 'This payment method is coming soon. Please use Pay on Delivery for now.';
+                } else {
+                    infoDiv.style.display = 'none';
+                }
+            });
+        });
+
+        function loadOrderSummary() {
+            const cart = getCart();
+            const subtotal = calculateCartTotal();
+            const shipping = subtotal >= 50000 ? 0 : 2500;
+            const total = subtotal + shipping;
+            
+            let summaryHTML = '<h2>Order Summary</h2>';
+            
+            cart.forEach(item => {
+                summaryHTML += `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                        <div style="display: flex; gap: 10px;">
+                            <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">${item.name}</div>
+                                <div style="color: var(--text-gray); font-size: 0.85rem;">Qty: ${item.quantity}</div>
+                            </div>
+                        </div>
+                        <div style="font-weight: 600;">${formatPrice(item.price * item.quantity)}</div>
+                    </div>
+                `;
+            });
+            
+            summaryHTML += `
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>${formatPrice(subtotal)}</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span>${shipping === 0 ? 'FREE' : formatPrice(shipping)}</span>
+                </div>
+                
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span>${formatPrice(total)}</span>
+                </div>
+            `;
+            
+            document.getElementById('order-summary').innerHTML = summaryHTML;
+        }
+
+        function placeOrder(event) {
+            event.preventDefault();
+            
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            if (!paymentMethod) {
+                showToast('Please select a payment method', 'error');
+                return;
+            }
+            
+            if (paymentMethod !== 'pay-on-delivery') {
+                showToast('This payment method is coming soon', 'error');
+                return;
+            }
+            
+            const cart = getCart();
+            const subtotal = calculateCartTotal();
+            const shipping = subtotal >= 50000 ? 0 : 2500;
+            const total = subtotal + shipping;
+            
+            const orderData = {
+                customer: {
+                    name: document.getElementById('full-name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value
+                },
+                address: {
+                    street: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    postalCode: document.getElementById('postal-code').value
+                },
+                paymentMethod: paymentMethod,
+                notes: document.getElementById('notes').value,
+                items: cart,
+                subtotal: subtotal,
+                shipping: shipping,
+                total: total
+            };
+            
+            const orderId = saveOrder(orderData);
+            
+            // Clear cart
+            localStorage.removeItem('cart');
+            
+            // Redirect to success page
+            window.location.href = `success.html?order=${orderId}`;
+        }
+    </script>
+</body>
+</html>

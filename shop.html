@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Elite Gadget Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div>📞 +234 800 123 4567 | ✉️ support@elitegadget.com</div>
+            <div>
+                <a href="tracking.html">Track Order</a>
+                <a href="account.html">My Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">Elite<span>Gadget</span></a>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for products..." id="shop-search">
+                        <button onclick="filterProducts()">Search</button>
+                    </div>
+                    
+                    <div class="header-icons">
+                        <a href="wishlist.html" class="icon-btn">
+                            🤍
+                            <span class="badge wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="icon-btn">
+                            🛒
+                            <span class="badge cart-count">0</span>
+                        </a>
+                        <a href="account.html" class="icon-btn">👤</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html" class="active">Shop</a></li>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="compare.html">Compare</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <button class="mobile-toggle">☰</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Shop Content -->
+    <section class="section">
+        <div class="container">
+            <h1>Shop All Products</h1>
+            
+            <div class="shop-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-group">
+                        <h3>Categories</h3>
+                        <ul id="category-filters">
+                            <!-- Categories will be loaded here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Price Range</h3>
+                        <div class="price-inputs">
+                            <input type="number" id="min-price" placeholder="Min" value="0">
+                            <input type="number" id="max-price" placeholder="Max" value="1000000">
+                        </div>
+                        <button class="btn btn-small btn-primary" onclick="filterProducts()" style="margin-top: 10px; width: 100%;">Apply</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Rating</h3>
+                        <ul>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="rating-filter" value="5"> ⭐⭐⭐⭐⭐ (5 stars)
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="rating-filter" value="4"> ⭐⭐⭐⭐ & up
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="rating-filter" value="3"> ⭐⭐⭐ & up
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Availability</h3>
+                        <ul>
+                            <li>
+                                <label>
+                                    <input type="checkbox" id="in-stock-filter"> In Stock Only
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="clearFilters()" style="width: 100%;">Clear Filters</button>
+                </aside>
+                
+                <!-- Products Section -->
+                <div>
+                    <div class="shop-controls">
+                        <div class="results-count" id="results-count">
+                            Showing all products
+                        </div>
+                        <div class="sort-controls">
+                            <label for="sort-select">Sort by:</label>
+                            <select id="sort-select" onchange="filterProducts()">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Rating</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="product-grid" id="products-container">
+                        <!-- Products will be loaded here -->
+                    </div>
+                    
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite<span style="color: var(--primary-orange);">Gadget</span></h3>
+                    <p>Your trusted destination for premium gadgets and electronics.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="shop.html?category=Smartphones">Smartphones</a></li>
+                        <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                        <li><a href="shop.html?category=Audio">Audio</a></li>
+                        <li><a href="shop.html?category=Wearables">Wearables</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Elite Gadget Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let currentPage = 1;
+        const productsPerPage = 12;
+        let filteredProducts = [...products];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategoryFilters();
+            
+            // Check for URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            const search = urlParams.get('search');
+            
+            if (category) {
+                document.querySelector(`#category-filters input[value="${category}"]`).checked = true;
+            }
+            
+            if (search) {
+                document.getElementById('shop-search').value = search;
+            }
+            
+            filterProducts();
+            
+            // Add event listeners to filters
+            document.querySelectorAll('.rating-filter, #in-stock-filter, #category-filters input').forEach(el => {
+                el.addEventListener('change', filterProducts);
+            });
+        });
+
+        function loadCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            categories.slice(1).forEach(cat => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <label>
+                        <input type="checkbox" class="category-filter" value="${cat.name}"> ${cat.name}
+                    </label>
+                `;
+                container.appendChild(li);
+            });
+        }
+
+        function filterProducts() {
+            // Get filter values
+            const searchTerm = document.getElementById('shop-search').value.toLowerCase();
+            const minPrice = parseInt(document.getElementById('min-price').value) || 0;
+            const maxPrice = parseInt(document.getElementById('max-price').value) || Infinity;
+            const sortBy = document.getElementById('sort-select').value;
+            
+            const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked')).map(el => el.value);
+            const selectedRatings = Array.from(document.querySelectorAll('.rating-filter:checked')).map(el => parseFloat(el.value));
+            const inStockOnly = document.getElementById('in-stock-filter').checked;
+            
+            // Filter products
+            filteredProducts = products.filter(product => {
+                // Search filter
+                if (searchTerm && !product.name.toLowerCase().includes(searchTerm) && !product.category.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+                
+                // Category filter
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+                    return false;
+                }
+                
+                // Price filter
+                if (product.price < minPrice || product.price > maxPrice) {
+                    return false;
+                }
+                
+                // Rating filter
+                if (selectedRatings.length > 0) {
+                    const meetsRating = selectedRatings.some(rating => product.rating >= rating);
+                    if (!meetsRating) return false;
+                }
+                
+                // Stock filter
+                if (inStockOnly && product.stock !== "In Stock") {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Sort products
+            switch (sortBy) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    filteredProducts.sort((a, b) => b.id - a.id);
+                    break;
+                default:
+                    // Featured (default order)
+                    break;
+            }
+            
+            // Update results count
+            document.getElementById('results-count').textContent = `Showing ${filteredProducts.length} products`;
+            
+            // Reset to first page
+            currentPage = 1;
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const container = document.getElementById('products-container');
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+            
+            if (productsToShow.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <h2>No Products Found</h2>
+                        <p>Try adjusting your filters or search terms</p>
+                        <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = productsToShow.map(product => renderProductCard(product)).join('');
+            }
+            
+            displayPagination();
+        }
+
+        function displayPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            const paginationContainer = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            if (currentPage > 1) {
+                paginationHTML += `<button onclick="changePage(${currentPage - 1})">« Previous</button>`;
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    paginationHTML += `<button class="${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += `<button disabled>...</button>`;
+                }
+            }
+            
+            // Next button
+            if (currentPage < totalPages) {
+                paginationHTML += `<button onclick="changePage(${currentPage + 1})">Next »</button>`;
+            }
+            
+            paginationContainer.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            displayProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function clearFilters() {
+            document.getElementById('shop-search').value = '';
+            document.getElementById('min-price').value = '0';
+            document.getElementById('max-price').value = '1000000';
+            document.getElementById('sort-select').value = 'featured';
+            document.querySelectorAll('.category-filter, .rating-filter, #in-stock-filter').forEach(el => {
+                el.checked = false;
+            });
+            filterProducts();
+        }
+    </script>
+</body>
+</html>
